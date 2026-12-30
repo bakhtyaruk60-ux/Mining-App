@@ -9,13 +9,12 @@
       --bg: #090b10;
       --surface: #111520;
       --surface-2: #171c2b;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
       --text: #f4f6fb;
       --muted: #98a2b3;
       --gold: #f5b942;
       --gold-soft: rgba(245, 185, 66, 0.14);
       --emerald: #19c37d;
-      --danger: #ef4444;
       --radius: 16px;
     }
 
@@ -33,7 +32,7 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 16px 14px 64px;
     }
 
     header {
@@ -42,24 +41,84 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 16px;
-      background: rgba(17, 21, 32, 0.85);
+      background: rgba(17, 21, 32, 0.92);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       backdrop-filter: blur(10px);
       position: sticky;
-      top: 12px;
-      z-index: 20;
+      top: 10px;
+      z-index: 30;
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
       color: var(--gold);
+      white-space: nowrap;
     }
 
+    .menu-wrap { position: relative; }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 240px;
+      background: var(--surface);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 40;
+    }
+
+    .menu-meta {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-item:hover, .menu-item.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .menu-item.danger { color: #fca5a5; }
+
     .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
 
     button {
       border: 1px solid var(--border);
@@ -84,23 +143,26 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      margin-top: 16px;
+      margin-top: 14px;
+    }
+
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .muted { color: var(--muted); font-size: 0.92rem; }
     .gold-text { color: var(--gold); }
     .emerald-text { color: var(--emerald); }
 
-    /* Landing Gold Ring Card */
-    .hero {
-      text-align: center;
-      padding: 36px 16px 18px;
-    }
+    .hero { text-align: center; padding: 34px 14px 16px; }
     .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 10px; }
 
     .gold-ring-card {
       max-width: 420px;
-      margin: 24px auto;
+      margin: 22px auto;
       padding: 28px 20px;
       border-radius: 24px;
       background: linear-gradient(180deg, rgba(245, 185, 66, 0.11), rgba(17, 21, 32, 0.96));
@@ -110,12 +172,7 @@
       cursor: pointer;
     }
 
-    .ring-wrap {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      margin: 0 auto 14px;
-    }
+    .ring-wrap { position: relative; width: 186px; height: 186px; margin: 0 auto 14px; }
     .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .ring-center {
       position: absolute;
@@ -126,9 +183,8 @@
       justify-content: center;
       padding: 16px;
     }
-    .ring-num { font-size: 1.55rem; font-weight: 800; color: var(--gold); }
+    .ring-num { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
     .ring-lbl { font-size: 0.8rem; color: var(--muted); }
-
     .invested-line {
       border-top: 1px solid rgba(245, 185, 66, 0.22);
       padding-top: 14px;
@@ -136,15 +192,6 @@
       font-weight: 600;
     }
 
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-    .tabs button.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* Timers */
     .timer-box {
       display: flex;
       flex-direction: column;
@@ -155,11 +202,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
-    .timer-ring {
-      position: relative;
-      width: 128px;
-      height: 128px;
-    }
+    .timer-ring { position: relative; width: 132px; height: 132px; }
     .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .timer-text {
       position: absolute;
@@ -168,11 +211,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
-    /* Inputs & Modals */
     input, select, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -201,7 +243,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
     .modal {
       width: 100%;
@@ -244,13 +286,26 @@
   <div class="container">
     <header>
       <div class="brand">AUREON VAULT</div>
+
       <div id="guestActions" class="row">
         <button class="ghost" onclick="openModal('loginModal')">Login</button>
         <button class="primary" onclick="openModal('registerModal')">Register</button>
       </div>
-      <div id="authActions" class="row is-hidden">
-        <span id="userBadge" class="pill"></span>
-        <button class="ghost" onclick="logout()">Logout</button>
+
+      <div id="authActions" class="menu-wrap is-hidden">
+        <button class="menu-btn" onclick="toggleMenu(event)" aria-expanded="false">
+          <span id="currentNavLabel">Dashboard</span>
+          <span>☰</span>
+        </button>
+        <div id="navDropdown" class="menu-dropdown is-hidden">
+          <div id="userBadge" class="menu-meta"></div>
+          <button id="m-dashboard" class="menu-item active" onclick="selectMenuTab('dashboard')">Dashboard</button>
+          <button id="m-referrals" class="menu-item" onclick="selectMenuTab('referrals')">Referrals</button>
+          <button id="m-history" class="menu-item" onclick="selectMenuTab('history')">History</button>
+          <button id="m-support" class="menu-item" onclick="selectMenuTab('support')">Helpline & Guide</button>
+          <button id="m-admin" class="menu-item is-hidden" onclick="selectMenuTab('admin')">Admin</button>
+          <button class="menu-item danger" onclick="logout()">Logout</button>
+        </div>
       </div>
     </header>
 
@@ -301,21 +356,15 @@
       <div class="card">
         <div class="row" style="justify-content:space-between;">
           <div>
-            <div class="muted">Available Wallet Balance</div>
-            <div id="balanceDisplay" style="font-size:1.8rem;font-weight:800;">$0.00 USDT</div>
+            <div class="muted">Wallet Balance</div>
+            <div id="balanceDisplay" style="font-size:1.85rem;font-weight:800;">$0.00 USDT</div>
           </div>
-          <div class="row">
-            <span class="pill">Daily Yield: <span id="dailyRateLabel">0.20</span>%</span>
-          </div>
+          <span class="pill">Daily Yield: <span id="dailyRateLabel">0.20</span>%</span>
         </div>
 
-        <div class="tabs">
-          <button id="tab-dashboard" class="active" onclick="switchTab('dashboard')">Dashboard</button>
-          <button id="tab-wallet" onclick="switchTab('wallet')">Deposit / Withdraw</button>
-          <button id="tab-referrals" onclick="switchTab('referrals')">Referrals</button>
-          <button id="tab-history" onclick="switchTab('history')">History</button>
-          <button id="tab-support" onclick="switchTab('support')">Helpline & Guide</button>
-          <button id="tab-admin" class="is-hidden" onclick="switchTab('admin')">Admin</button>
+        <div class="wallet-actions">
+          <button class="primary" onclick="openWalletAction('deposit')">Deposit</button>
+          <button onclick="openWalletAction('withdraw')">Withdraw</button>
         </div>
       </div>
 
@@ -329,7 +378,7 @@
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
                 <circle id="ring6m" cx="60" cy="60" r="50" fill="none" stroke="#f5b942" stroke-width="8"
-                  stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                  stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
               </svg>
               <div class="timer-text">
                 <span>6-Month</span>
@@ -337,8 +386,8 @@
               </div>
             </div>
             <div id="stake6mLabel" class="muted">Staked: $0.00</div>
-            <div class="row">
-              <input id="amt6m" type="number" min="10" placeholder="USDT amount" style="width:130px;margin:0;" />
+            <div class="row" style="width:100%;">
+              <input id="amt6m" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" />
               <button class="primary" onclick="startStake('6m')">Stake 6M</button>
             </div>
           </div>
@@ -348,7 +397,7 @@
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
                 <circle id="ring1y" cx="60" cy="60" r="50" fill="none" stroke="#19c37d" stroke-width="8"
-                  stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                  stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
               </svg>
               <div class="timer-text">
                 <span>1-Year</span>
@@ -356,8 +405,8 @@
               </div>
             </div>
             <div id="stake1yLabel" class="muted">Staked: $0.00</div>
-            <div class="row">
-              <input id="amt1y" type="number" min="10" placeholder="USDT amount" style="width:130px;margin:0;" />
+            <div class="row" style="width:100%;">
+              <input id="amt1y" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" />
               <button class="primary" onclick="startStake('1y')">Stake 1Y</button>
             </div>
           </div>
@@ -367,7 +416,7 @@
       <!-- WALLET TAB -->
       <div id="view-wallet" class="card is-hidden">
         <div class="grid-2">
-          <div>
+          <div id="depositBox">
             <h3>Deposit USDT (TRC20)</h3>
             <p class="muted" style="margin-top:6px;">Address: <strong id="depositAddrDisplay" class="gold-text"></strong></p>
             <button style="margin-top:8px;" onclick="copyDepositAddr()">Copy Address</button>
@@ -377,7 +426,7 @@
             </div>
             <button class="primary" onclick="submitDeposit()">Submit Deposit Request</button>
           </div>
-          <div>
+          <div id="withdrawBox">
             <h3>Withdraw USDT</h3>
             <div class="field" style="margin-top:12px;">
               <label>Destination TRC20 Address</label>
@@ -387,7 +436,7 @@
               <label>Amount (USDT)</label>
               <input id="withdrawAmt" type="number" min="10" placeholder="e.g. 100" />
             </div>
-            <button onclick="submitWithdraw()">Request Withdrawal</button>
+            <button class="primary" onclick="submitWithdraw()">Request Withdrawal</button>
           </div>
         </div>
       </div>
@@ -448,38 +497,26 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB (STRICTLY Bakhtyaruk60@gmail.com) -->
+      <!-- ADMIN TAB -->
       <div id="view-admin" class="card is-hidden">
         <h3>Admin Controls (Bakhtyaruk60@gmail.com)</h3>
         <div class="grid-2" style="margin-top:12px;">
-          <div class="field">
-            <label>Daily Profit Rate (%)</label>
-            <input id="adminRate" type="number" step="0.01" />
-          </div>
-          <div class="field">
-            <label>Deposit TRC20 Address</label>
-            <input id="adminAddr" type="text" />
-          </div>
-          <div class="field">
-            <label>YouTube Tutorial URL</label>
-            <input id="adminYt" type="text" />
-          </div>
+          <div class="field"><label>Daily Profit Rate (%)</label><input id="adminRate" type="number" step="0.01" /></div>
+          <div class="field"><label>Deposit TRC20 Address</label><input id="adminAddr" type="text" /></div>
+          <div class="field"><label>YouTube Tutorial URL</label><input id="adminYt" type="text" /></div>
         </div>
         <button class="primary" onclick="saveAdminSettings()">Save Platform Settings</button>
       </div>
     </section>
   </div>
 
-  <!-- LOGIN MODAL -->
+  <!-- MODALS -->
   <div id="loginModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'loginModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('loginModal')">×</button>
       <h3>Login</h3>
       <form onsubmit="handleLogin(event)" style="margin-top:12px;">
-        <div class="field">
-          <label>Email</label>
-          <input id="loginEmail" type="email" required placeholder="you@example.com" />
-        </div>
+        <div class="field"><label>Email</label><input id="loginEmail" type="email" required placeholder="you@example.com" /></div>
         <div class="field">
           <label>Password</label>
           <div class="pw-wrap">
@@ -496,7 +533,6 @@
     </div>
   </div>
 
-  <!-- REGISTER MODAL -->
   <div id="registerModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'registerModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('registerModal')">×</button>
@@ -517,7 +553,6 @@
     </div>
   </div>
 
-  <!-- RESET PASSWORD MODAL -->
   <div id="resetModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'resetModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('resetModal')">×</button>
@@ -534,7 +569,6 @@
     </div>
   </div>
 
-  <!-- RECOVER USERNAME MODAL -->
   <div id="usernameModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'usernameModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('usernameModal')">×</button>
@@ -546,7 +580,7 @@
 
   <script>
     const ADMIN_EMAIL = "bakhtyaruk60@gmail.com";
-    const STORAGE_KEY = "aureon_vault_state_v1";
+    const STORAGE_KEY = "aureon_vault_state_v2";
 
     const defaultState = {
       settings: {
@@ -562,11 +596,14 @@
     };
 
     let state = loadState();
+    let activeTab = "dashboard";
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState, ...JSON.parse(raw), settings: { ...defaultState.settings, ...(JSON.parse(raw).settings || {}) } } : structuredClone(defaultState);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return { ...defaultState, ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
       } catch {
         return structuredClone(defaultState);
       }
@@ -590,6 +627,16 @@
       el.classList.toggle("is-hidden", hidden);
       el.style.display = hidden ? "none" : "";
     }
+
+    function toggleMenu(e) {
+      e.stopPropagation();
+      const dd = document.getElementById("navDropdown");
+      dd.classList.toggle("is-hidden");
+    }
+
+    document.addEventListener("click", () => {
+      document.getElementById("navDropdown")?.classList.add("is-hidden");
+    });
 
     function openModal(id) { setHidden(id, false); }
     function closeModal(id) { setHidden(id, true); }
@@ -623,8 +670,8 @@
         return;
       }
 
-      document.getElementById("userBadge").textContent = `${user.username} (${user.email})`;
-      setHidden("tab-admin", !isAdmin(user));
+      document.getElementById("userBadge").textContent = `${user.username} • ${user.email}`;
+      setHidden("m-admin", !isAdmin(user));
 
       document.getElementById("balanceDisplay").textContent = `$${user.balance.toFixed(2)} USDT`;
       document.getElementById("dailyRateLabel").textContent = Number(state.settings.dailyRate).toFixed(2);
@@ -638,21 +685,17 @@
 
       updateStakeRings(user);
       renderHistory();
+      switchTab(activeTab);
     }
 
     function updateStakeRings(user) {
       const circ = 314.16;
-      const ring6m = document.getElementById("ring6m");
-      const ring1y = document.getElementById("ring1y");
-
       document.getElementById("stake6mLabel").textContent = `Staked: $${user.stake6m.toFixed(2)}`;
       document.getElementById("stake1yLabel").textContent = `Staked: $${user.stake1y.toFixed(2)}`;
-
       document.getElementById("status6m").textContent = user.active6m ? "ACTIVE" : "PAUSED";
       document.getElementById("status1y").textContent = user.active1y ? "ACTIVE" : "PAUSED";
-
-      ring6m.style.strokeDashoffset = user.active6m ? circ * 0.35 : circ;
-      ring1y.style.strokeDashoffset = user.active1y ? circ * 0.2 : circ;
+      document.getElementById("ring6m").style.strokeDashoffset = user.active6m ? circ * 0.35 : circ;
+      document.getElementById("ring1y").style.strokeDashoffset = user.active1y ? circ * 0.2 : circ;
     }
 
     function handleRegister(e) {
@@ -668,6 +711,7 @@
 
       state.users.push({ name, username, email, password, balance: 0, stake6m: 0, stake1y: 0, active6m: false, active1y: false });
       state.sessionEmail = email;
+      activeTab = "dashboard";
       saveState();
       closeModal("registerModal");
       syncViews();
@@ -682,6 +726,7 @@
       if (!user) return toast("Invalid email or password.");
 
       state.sessionEmail = user.email;
+      activeTab = "dashboard";
       saveState();
       closeModal("loginModal");
       syncViews();
@@ -690,8 +735,8 @@
 
     function logout() {
       state.sessionEmail = null;
+      activeTab = "dashboard";
       saveState();
-      switchTab("dashboard");
       syncViews();
     }
 
@@ -712,13 +757,32 @@
       toast(user ? `Username: ${user.username}` : "No account found for that email.");
     }
 
+    function selectMenuTab(tab) {
+      switchTab(tab);
+      document.getElementById("navDropdown")?.classList.add("is-hidden");
+    }
+
+    function openWalletAction(mode) {
+      switchTab("wallet");
+      document.getElementById(mode === "deposit" ? "depositAmt" : "withdrawAmt")?.focus();
+    }
+
     function switchTab(tab) {
+      activeTab = tab;
       const tabs = ["dashboard", "wallet", "referrals", "history", "support", "admin"];
       for (const t of tabs) {
         setHidden(`view-${t}`, t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        if (btn) btn.classList.toggle("active", t === tab);
+        document.getElementById(`m-${t}`)?.classList.toggle("active", t === tab);
       }
+      const labels = {
+        dashboard: "Dashboard",
+        wallet: "Wallet",
+        referrals: "Referrals",
+        history: "History",
+        support: "Helpline",
+        admin: "Admin"
+      };
+      document.getElementById("currentNavLabel").textContent = labels[tab] || "Menu";
     }
 
     function startStake(plan) {
@@ -807,10 +871,8 @@
       function frame(now) {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
-        const users = Math.round(920000 + (1000000 - 920000) * eased);
-        const inv = Math.round(46000000 + (50000000 - 46000000) * eased);
-        usersEl.textContent = users.toLocaleString();
-        invEl.textContent = `$${inv.toLocaleString()}`;
+        usersEl.textContent = Math.round(920000 + 80000 * eased).toLocaleString();
+        invEl.textContent = `$${Math.round(46000000 + 4000000 * eased).toLocaleString()}`;
         ring.style.strokeDashoffset = circ * (1 - eased);
         if (p < 1) requestAnimationFrame(frame);
       }
@@ -821,4 +883,3 @@
   </script>
 </body>
 </html>
-
