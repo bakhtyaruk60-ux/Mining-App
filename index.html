@@ -124,7 +124,7 @@
     <section id="landingView">
       <div class="hero">
         <h1>Institutional Crypto Staking, Simplified.</h1>
-        <p class="muted">Lock USDT in 6-month or 1-year vaults with transparent daily accrual and 3-level referral rewards.</p>
+        <p class="muted">Lock USDT in 6-month or 1-year vaults with 24-hour yield accrual and configurable referral rewards.</p>
       </div>
       <div class="gold-ring-card" onclick="animateCommunityStats()" title="Tap to replay">
         <div class="ring-wrap">
@@ -142,11 +142,11 @@
       <div class="grid-2">
         <div class="card">
           <h3>Fund Security Architecture</h3>
-          <p class="muted" style="margin-top:8px;">Multi-signature cold storage reserves with admin deposit verification and audit-ready ledger snapshots.</p>
+          <p class="muted" style="margin-top:8px;">Multi-signature cold storage reserves with admin deposit verification and $10 minimum limits.</p>
         </div>
         <div class="card">
           <h3>Referral & Yield Structure</h3>
-          <p class="muted" style="margin-top:8px;">Daily staking yield plus 3-level rewards: <strong>0.10%</strong> (L1), <strong>0.50%</strong> (L2), <strong>0.20%</strong> (L3).</p>
+          <p id="landingRatesText" class="muted" style="margin-top:8px;">24-hour staking yield plus 3-level rewards: <strong>0.10%</strong> (L1), <strong>0.50%</strong> (L2), <strong>0.20%</strong> (L3).</p>
         </div>
       </div>
     </section>
@@ -158,7 +158,7 @@
             <div class="muted">Wallet Balance</div>
             <div id="balanceDisplay" style="font-size:1.85rem;font-weight:800;">$0.00 USDT</div>
           </div>
-          <span class="pill">Daily Yield: <span id="dailyRateLabel">0.20</span>%</span>
+          <span class="pill">Daily Yield: <span id="dailyRateLabel">0.20</span>% / 24h</span>
         </div>
         <div class="wallet-actions">
           <button class="primary" onclick="openWalletAction('deposit')">Deposit</button>
@@ -168,7 +168,7 @@
 
       <div id="view-dashboard" class="card">
         <h3>Mining & Staking Vault Timers</h3>
-        <p class="muted" style="margin-top:4px;">Once staked, countdown timers run live and accrue daily yield.</p>
+        <p class="muted" style="margin-top:4px;">Profit accrues to your Wallet Balance every 24 hours while mining is active.</p>
         <div class="grid-2" style="margin-top:14px;">
           <div class="timer-box">
             <div id="wrap6m" class="timer-ring">
@@ -179,7 +179,7 @@
               <div class="timer-text"><span>6-Month</span><span id="status6m" class="muted">PAUSED</span><span id="cd6m" class="countdown">180d 00:00:00</span></div>
             </div>
             <div id="stake6mLabel" class="muted">Staked: $0.00</div>
-            <div class="row" style="width:100%;"><input id="amt6m" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('6m')">Stake 6M</button></div>
+            <div class="row" style="width:100%;"><input id="amt6m" type="number" min="10" placeholder="Min 10 USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('6m')">Stake 6M</button></div>
           </div>
 
           <div class="timer-box">
@@ -191,7 +191,7 @@
               <div class="timer-text"><span>1-Year</span><span id="status1y" class="muted">PAUSED</span><span id="cd1y" class="countdown" style="color:#19c37d;">365d 00:00:00</span></div>
             </div>
             <div id="stake1yLabel" class="muted">Staked: $0.00</div>
-            <div class="row" style="width:100%;"><input id="amt1y" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('1y')">Stake 1Y</button></div>
+            <div class="row" style="width:100%;"><input id="amt1y" type="number" min="10" placeholder="Min 10 USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('1y')">Stake 1Y</button></div>
           </div>
         </div>
       </div>
@@ -203,16 +203,16 @@
             <p class="muted" style="margin-top:6px;">Address: <strong id="depositAddrDisplay" class="gold-text"></strong></p>
             <button style="margin-top:8px;" onclick="copyDepositAddr()">Copy Address</button>
             <div class="field" style="margin-top:12px;">
-              <label>Deposit Amount (USDT)</label>
-              <input id="depositAmt" type="number" min="10" placeholder="e.g. 250" />
+              <label>Deposit Amount (Min $10 USDT)</label>
+              <input id="depositAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" />
             </div>
             <button class="primary" onclick="submitDeposit()">Submit Deposit Request</button>
-            <p class="muted" style="margin-top:8px;">Balance updates only after Admin approval.</p>
+            <p class="muted" style="margin-top:8px;">Credited only after Admin approval.</p>
           </div>
           <div>
             <h3>Withdraw USDT</h3>
             <div class="field" style="margin-top:12px;"><label>Destination TRC20 Address</label><input id="withdrawAddr" type="text" placeholder="T..." /></div>
-            <div class="field"><label>Amount (USDT)</label><input id="withdrawAmt" type="number" min="10" placeholder="e.g. 100" /></div>
+            <div class="field"><label>Amount (Min $10 USDT)</label><input id="withdrawAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" /></div>
             <button class="primary" onclick="submitWithdraw()">Request Withdrawal</button>
           </div>
         </div>
@@ -220,7 +220,7 @@
 
       <div id="view-referrals" class="card is-hidden">
         <h3>3-Level Referral Network</h3>
-        <p class="muted" style="margin-top:4px;">Level 1: <strong>0.10%</strong> • Level 2: <strong>0.50%</strong> • Level 3: <strong>0.20%</strong></p>
+        <p id="refRatesSummary" class="muted" style="margin-top:4px;">Level 1: <strong>0.10%</strong> • Level 2: <strong>0.50%</strong> • Level 3: <strong>0.20%</strong></p>
         <div class="row" style="margin-top:12px;">
           <input id="refLinkInput" readonly style="max-width:420px;margin:0;" />
           <button onclick="copyRefLink()">Copy Link</button>
@@ -235,6 +235,7 @@
             <option value="DEPOSIT">Deposits</option>
             <option value="WITHDRAW">Withdrawals</option>
             <option value="STAKE">Stakes</option>
+            <option value="PROFIT">24h Profits</option>
           </select>
         </div>
         <div style="overflow-x:auto;margin-top:12px;">
@@ -267,10 +268,21 @@
           </table>
         </div>
 
-        <div class="grid-2" style="margin-top:18px;">
-          <div class="field"><label>Daily Profit Rate (%)</label><input id="adminRate" type="number" step="0.01" /></div>
+        <h4 style="margin-top:20px;">Platform, Profit & Referral Settings</h4>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="field"><label>Daily Profit Rate (% / 24h)</label><input id="adminRate" type="number" step="0.01" min="0" /></div>
           <div class="field"><label>Deposit TRC20 Address</label><input id="adminAddr" type="text" /></div>
-          <div class="field"><label>YouTube Tutorial URL</label><input id="adminYt" type="text" /></div>
+          <div class="field"><label>Level 1 Referral Rate (%)</label><input id="adminRefL1" type="number" step="0.01" min="0" /></div>
+          <div class="field"><label>Level 2 Referral Rate (%)</label><input id="adminRefL2" type="number" step="0.01" min="0" /></div>
+          <div class="field"><label>Level 3 Referral Rate (%)</label><input id="adminRefL3" type="number" step="0.01" min="0" /></div>
+          <div class="field">
+            <label>Referral System Status</label>
+            <select id="adminRefEnabled">
+              <option value="true">Active (Enabled)</option>
+              <option value="false">Paused (Disabled)</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;"><label>YouTube Tutorial URL</label><input id="adminYt" type="text" /></div>
         </div>
         <button class="primary" onclick="saveAdminSettings()">Save Platform Settings</button>
 
@@ -282,7 +294,7 @@
     </section>
   </div>
 
-  <!-- LOGIN MODAL (Username recovery under Email, Password reset under Password) -->
+  <!-- MODALS -->
   <div id="loginModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'loginModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('loginModal')">×</button>
@@ -317,7 +329,6 @@
     </div>
   </div>
 
-  <!-- RESET PASSWORD WITH OTP -->
   <div id="resetModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'resetModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('resetModal')">×</button>
@@ -335,7 +346,6 @@
     </div>
   </div>
 
-  <!-- RECOVER USERNAME WITH OTP -->
   <div id="usernameModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'usernameModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('usernameModal')">×</button>
@@ -354,12 +364,22 @@
 
   <script>
     const ADMIN_EMAIL = "bakhtyaruk60@gmail.com";
-    const STORAGE_KEY = "aureon_vault_state_v4";
+    const STORAGE_KEY = "aureon_vault_state_v6";
+    const MIN_AMOUNT = 10;
+    const DAY_MS = 24 * 60 * 60 * 1000;
     const SEC_6M = 180 * 86400, SEC_1Y = 365 * 86400;
 
     const defaultState = {
-      settings: { dailyRate: 0.2, depositAddr: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE", youtubeUrl: "https://www.youtube.com" },
-      users: [{ name: "Admin", username: "admin", email: ADMIN_EMAIL, password: "ChangeMe123!", balance: 1000, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0 }],
+      settings: {
+        dailyRate: 0.2,
+        depositAddr: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+        youtubeUrl: "https://www.youtube.com",
+        refL1: 0.1,
+        refL2: 0.5,
+        refL3: 0.2,
+        refEnabled: true
+      },
+      users: [{ name: "Admin", username: "admin", email: ADMIN_EMAIL, password: "ChangeMe123!", balance: 1000, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 }],
       deposits: [],
       sessionEmail: null,
       history: []
@@ -393,13 +413,35 @@
     function currentUser() { return state.users.find(u => u.email.toLowerCase() === (state.sessionEmail || "").toLowerCase()) || null; }
     function isAdmin(u) { return Boolean(u && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
 
+    function settle24hProfits() {
+      const now = Date.now();
+      let changed = false;
+      const rate = Number(state.settings.dailyRate || 0) / 100;
+
+      for (const user of state.users) {
+        const staked = (user.stake6m || 0) + (user.stake1y || 0);
+        const isMining = (user.end6m || 0) > now || (user.end1y || 0) > now;
+        if (!isMining || staked <= 0) continue;
+
+        if (!user.lastProfitAt) { user.lastProfitAt = now; changed = true; continue; }
+        const cycles = Math.floor((now - user.lastProfitAt) / DAY_MS);
+        if (cycles > 0) {
+          const payout = Number((staked * rate * cycles).toFixed(4));
+          user.balance = Number(((user.balance || 0) + payout).toFixed(4));
+          user.lastProfitAt += cycles * DAY_MS;
+          state.history.unshift({ email: user.email, date: new Date(now).toISOString().slice(0, 10), type: "PROFIT", amount: `+$${payout.toFixed(2)}`, status: `24H x${cycles}` });
+          changed = true;
+        }
+      }
+      if (changed) saveState();
+    }
+
     function sendOtp(purpose) {
       const email = document.getElementById(purpose === "reset" ? "resetEmail" : "recoverEmail").value.trim().toLowerCase();
       const user = state.users.find(u => u.email.toLowerCase() === email);
       if (!user) return toast("Email not found.");
       const code = String(Math.floor(100000 + Math.random() * 900000));
       otpStore[`${purpose}:${email}`] = { code, expires: Date.now() + 5 * 60 * 1000 };
-      // Connect EmailJS / Supabase Edge Function here for real inbox delivery.
       toast(`Demo OTP for ${email}: ${code} (connect email service for inbox)`);
     }
 
@@ -433,7 +475,7 @@
     function submitDeposit() {
       const user = currentUser();
       const amt = Number(document.getElementById("depositAmt").value);
-      if (!amt || amt <= 0) return toast("Enter a valid amount.");
+      if (!amt || amt < MIN_AMOUNT) return toast(`Minimum deposit is $${MIN_AMOUNT} USDT.`);
       const id = `dep_${Date.now()}`;
       const date = new Date().toISOString().slice(0, 10);
       state.deposits.unshift({ id, email: user.email, amount: amt, date, status: "PENDING" });
@@ -465,7 +507,13 @@
     }
 
     function tickTimers() {
+      const prevBal = currentUser()?.balance;
+      settle24hProfits();
       const user = currentUser(); if (!user) return;
+      if (prevBal !== undefined && user.balance !== prevBal) {
+        document.getElementById("balanceDisplay").textContent = `$${user.balance.toFixed(2)} USDT`;
+        renderHistory();
+      }
       const circ = 314.16, active6m = user.end6m > Date.now(), active1y = user.end1y > Date.now();
       document.getElementById("status6m").textContent = active6m ? "MINING" : "PAUSED";
       document.getElementById("status1y").textContent = active1y ? "MINING" : "PAUSED";
@@ -475,6 +523,13 @@
       document.getElementById("cd1y").textContent = active1y ? formatRemaining(user.end1y) : "365d 00:00:00";
       document.getElementById("ring6m").style.strokeDashoffset = circ * (active6m ? Math.max(0, Math.min(1, (user.end6m - Date.now()) / (SEC_6M * 1000))) : 1);
       document.getElementById("ring1y").style.strokeDashoffset = circ * (active1y ? Math.max(0, Math.min(1, (user.end1y - Date.now()) / (SEC_1Y * 1000))) : 1);
+    }
+
+    function renderRateTexts() {
+      const s = state.settings;
+      const status = s.refEnabled === false ? "Paused" : "Active";
+      document.getElementById("landingRatesText").innerHTML = `24-hour staking yield plus 3-level rewards (${status}): <strong>${Number(s.refL1).toFixed(2)}%</strong> (L1), <strong>${Number(s.refL2).toFixed(2)}%</strong> (L2), <strong>${Number(s.refL3).toFixed(2)}%</strong> (L3).`;
+      document.getElementById("refRatesSummary").innerHTML = `Status: <strong>${status}</strong> • Level 1: <strong>${Number(s.refL1).toFixed(2)}%</strong> • Level 2: <strong>${Number(s.refL2).toFixed(2)}%</strong> • Level 3: <strong>${Number(s.refL3).toFixed(2)}%</strong>`;
     }
 
     function renderAdminPanel() {
@@ -494,6 +549,8 @@
     }
 
     function syncViews() {
+      settle24hProfits();
+      renderRateTexts();
       const user = currentUser(), loggedIn = Boolean(user);
       setHidden("landingView", loggedIn); setHidden("appView", !loggedIn); setHidden("guestActions", loggedIn); setHidden("authActions", !loggedIn);
       if (!loggedIn) return animateCommunityStats();
@@ -507,9 +564,15 @@
       document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${encodeURIComponent(user.username)}`;
       document.getElementById("stake6mLabel").textContent = `Staked: $${(user.stake6m || 0).toFixed(2)}`;
       document.getElementById("stake1yLabel").textContent = `Staked: $${(user.stake1y || 0).toFixed(2)}`;
+
       document.getElementById("adminRate").value = state.settings.dailyRate;
       document.getElementById("adminAddr").value = state.settings.depositAddr;
+      document.getElementById("adminRefL1").value = state.settings.refL1;
+      document.getElementById("adminRefL2").value = state.settings.refL2;
+      document.getElementById("adminRefL3").value = state.settings.refL3;
+      document.getElementById("adminRefEnabled").value = String(state.settings.refEnabled !== false);
       document.getElementById("adminYt").value = state.settings.youtubeUrl;
+
       renderAdminPanel(); renderHistory(); tickTimers(); switchTab(activeTab);
     }
 
@@ -518,7 +581,7 @@
       const name = document.getElementById("regName").value.trim(), username = document.getElementById("regUsername").value.trim();
       const email = document.getElementById("regEmail").value.trim().toLowerCase(), password = document.getElementById("regPassword").value;
       if (state.users.some(u => u.email.toLowerCase() === email || u.username.toLowerCase() === username.toLowerCase())) return toast("Email or username already exists.");
-      state.users.push({ name, username, email, password, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0 });
+      state.users.push({ name, username, email, password, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 });
       state.sessionEmail = email; activeTab = "dashboard"; saveState(); closeModal("registerModal"); syncViews();
     }
 
@@ -543,8 +606,10 @@
 
     function startStake(plan) {
       const user = currentUser(), amt = Number(document.getElementById(plan === "6m" ? "amt6m" : "amt1y").value);
-      if (!amt || amt <= 0 || user.balance < amt) return toast("Insufficient balance.");
+      if (!amt || amt < MIN_AMOUNT) return toast(`Minimum stake is $${MIN_AMOUNT} USDT.`);
+      if (user.balance < amt) return toast("Insufficient balance.");
       user.balance -= amt;
+      if (!user.lastProfitAt) user.lastProfitAt = Date.now();
       if (plan === "6m") { user.stake6m = (user.stake6m || 0) + amt; user.end6m = Date.now() + SEC_6M * 1000; }
       else { user.stake1y = (user.stake1y || 0) + amt; user.end1y = Date.now() + SEC_1Y * 1000; }
       state.history.unshift({ email: user.email, date: new Date().toISOString().slice(0, 10), type: "STAKE", amount: `-$${amt.toFixed(2)}`, status: plan.toUpperCase() });
@@ -553,7 +618,9 @@
 
     function submitWithdraw() {
       const user = currentUser(), addr = document.getElementById("withdrawAddr").value.trim(), amt = Number(document.getElementById("withdrawAmt").value);
-      if (!addr || !amt || amt <= 0 || user.balance < amt) return toast("Check address and balance.");
+      if (!addr) return toast("Enter destination TRC20 address.");
+      if (!amt || amt < MIN_AMOUNT) return toast(`Minimum withdrawal is $${MIN_AMOUNT} USDT.`);
+      if (user.balance < amt) return toast("Insufficient balance.");
       user.balance -= amt;
       state.history.unshift({ email: user.email, date: new Date().toISOString().slice(0, 10), type: "WITHDRAW", amount: `-$${amt.toFixed(2)}`, status: "PENDING" });
       saveState(); syncViews(); toast("Withdrawal requested.");
@@ -570,12 +637,22 @@
     function copyDepositAddr() { navigator.clipboard?.writeText(state.settings.depositAddr); toast("Address copied."); }
     function copyRefLink() { navigator.clipboard?.writeText(document.getElementById("refLinkInput").value); toast("Link copied."); }
     function sendTicket() { const m = document.getElementById("ticketMsg").value.trim(); if (!m) return toast("Write a message."); document.getElementById("ticketMsg").value = ""; toast("Sent to Bakhtyaruk60@gmail.com"); }
+
     function saveAdminSettings() {
       if (!isAdmin(currentUser())) return toast("Unauthorized.");
-      state.settings.dailyRate = Number(document.getElementById("adminRate").value) || 0.2;
+      const rate = Number(document.getElementById("adminRate").value);
+      const l1 = Number(document.getElementById("adminRefL1").value);
+      const l2 = Number(document.getElementById("adminRefL2").value);
+      const l3 = Number(document.getElementById("adminRefL3").value);
+
+      state.settings.dailyRate = Number.isFinite(rate) && rate >= 0 ? rate : 0.2;
       state.settings.depositAddr = document.getElementById("adminAddr").value.trim() || state.settings.depositAddr;
+      state.settings.refL1 = Number.isFinite(l1) && l1 >= 0 ? l1 : 0.1;
+      state.settings.refL2 = Number.isFinite(l2) && l2 >= 0 ? l2 : 0.5;
+      state.settings.refL3 = Number.isFinite(l3) && l3 >= 0 ? l3 : 0.2;
+      state.settings.refEnabled = document.getElementById("adminRefEnabled").value === "true";
       state.settings.youtubeUrl = document.getElementById("adminYt").value.trim() || state.settings.youtubeUrl;
-      saveState(); syncViews(); toast("Settings saved.");
+      saveState(); syncViews(); toast("Admin settings updated.");
     }
 
     function animateCommunityStats() {
