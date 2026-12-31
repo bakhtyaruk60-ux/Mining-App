@@ -197,24 +197,29 @@
       </div>
 
       <div id="view-wallet" class="card is-hidden">
-        <div class="grid-2">
-          <div>
+        <div id="walletDepositBox">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px;">
             <h3>Deposit USDT (TRC20)</h3>
-            <p class="muted" style="margin-top:6px;">Address: <strong id="depositAddrDisplay" class="gold-text"></strong></p>
-            <button style="margin-top:8px;" onclick="copyDepositAddr()">Copy Address</button>
-            <div class="field" style="margin-top:12px;">
-              <label>Deposit Amount (Min $10 USDT)</label>
-              <input id="depositAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" />
-            </div>
-            <button class="primary" onclick="submitDeposit()">Submit Deposit Request</button>
-            <p class="muted" style="margin-top:8px;">Credited only after Admin approval.</p>
+            <button class="ghost" onclick="switchTab('dashboard')">Back</button>
           </div>
-          <div>
+          <p class="muted" style="margin-top:6px;">Address: <strong id="depositAddrDisplay" class="gold-text"></strong></p>
+          <button style="margin-top:8px;" onclick="copyDepositAddr()">Copy Address</button>
+          <div class="field" style="margin-top:12px;">
+            <label>Deposit Amount (Min $10 USDT)</label>
+            <input id="depositAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" />
+          </div>
+          <button class="primary" onclick="submitDeposit()">Submit Deposit Request</button>
+          <p class="muted" style="margin-top:8px;">Credited only after Admin approval.</p>
+        </div>
+
+        <div id="walletWithdrawBox" class="is-hidden">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px;">
             <h3>Withdraw USDT</h3>
-            <div class="field" style="margin-top:12px;"><label>Destination TRC20 Address</label><input id="withdrawAddr" type="text" placeholder="T..." /></div>
-            <div class="field"><label>Amount (Min $10 USDT)</label><input id="withdrawAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" /></div>
-            <button class="primary" onclick="submitWithdraw()">Request Withdrawal</button>
+            <button class="ghost" onclick="switchTab('dashboard')">Back</button>
           </div>
+          <div class="field" style="margin-top:12px;"><label>Destination TRC20 Address</label><input id="withdrawAddr" type="text" placeholder="T..." /></div>
+          <div class="field"><label>Amount (Min $10 USDT)</label><input id="withdrawAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" /></div>
+          <button class="primary" onclick="submitWithdraw()">Request Withdrawal</button>
         </div>
       </div>
 
@@ -364,7 +369,7 @@
 
   <script>
     const ADMIN_EMAIL = "bakhtyaruk60@gmail.com";
-    const STORAGE_KEY = "aureon_vault_state_v6";
+    const STORAGE_KEY = "aureon_vault_state_v7";
     const MIN_AMOUNT = 10;
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEC_6M = 180 * 86400, SEC_1Y = 365 * 86400;
@@ -387,6 +392,7 @@
 
     let state = loadState();
     let activeTab = "dashboard";
+    let walletMode = "deposit";
     const otpStore = {};
 
     function loadState() {
@@ -412,6 +418,18 @@
     function togglePw(id) { const i = document.getElementById(id); i.type = i.type === "password" ? "text" : "password"; }
     function currentUser() { return state.users.find(u => u.email.toLowerCase() === (state.sessionEmail || "").toLowerCase()) || null; }
     function isAdmin(u) { return Boolean(u && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
+
+    function setWalletMode(mode) {
+      walletMode = mode === "withdraw" ? "withdraw" : "deposit";
+      setHidden("walletDepositBox", walletMode !== "deposit");
+      setHidden("walletWithdrawBox", walletMode !== "withdraw");
+    }
+
+    function openWalletAction(mode) {
+      setWalletMode(mode);
+      switchTab("wallet");
+      document.getElementById(mode === "withdraw" ? "withdrawAmt" : "depositAmt")?.focus();
+    }
 
     function settle24hProfits() {
       const now = Date.now();
@@ -573,6 +591,7 @@
       document.getElementById("adminRefEnabled").value = String(state.settings.refEnabled !== false);
       document.getElementById("adminYt").value = state.settings.youtubeUrl;
 
+      setWalletMode(walletMode);
       renderAdminPanel(); renderHistory(); tickTimers(); switchTab(activeTab);
     }
 
@@ -595,7 +614,6 @@
 
     function logout() { state.sessionEmail = null; activeTab = "dashboard"; saveState(); syncViews(); }
     function selectMenuTab(tab) { switchTab(tab); document.getElementById("navDropdown")?.classList.add("is-hidden"); }
-    function openWalletAction(mode) { switchTab("wallet"); document.getElementById(mode === "deposit" ? "depositAmt" : "withdrawAmt")?.focus(); }
     function switchTab(tab) {
       activeTab = tab;
       for (const t of ["dashboard", "wallet", "referrals", "history", "support", "admin"]) {
