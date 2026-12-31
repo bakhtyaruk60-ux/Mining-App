@@ -55,6 +55,7 @@
     button.approve { background: rgba(25,195,125,0.18); border-color: var(--emerald); color: #6ee7b7; padding: 6px 10px; font-size: 0.8rem; }
     button.reject { background: rgba(239,68,68,0.16); border-color: var(--danger); color: #fca5a5; padding: 6px 10px; font-size: 0.8rem; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+    .addr-box { word-break: break-all; overflow-wrap: anywhere; margin-top: 6px; }
     .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--gold); }
     .wallet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -124,7 +125,7 @@
     <section id="landingView">
       <div class="hero">
         <h1>Institutional Crypto Staking, Simplified.</h1>
-        <p class="muted">Lock USDT in 6-month or 1-year vaults with 24-hour yield accrual and configurable referral rewards.</p>
+        <p class="muted">Lock USDT in 6-month (min $10) or 1-year (min $50) vaults with 24-hour yield accrual and configurable referral rewards.</p>
       </div>
       <div class="gold-ring-card" onclick="animateCommunityStats()" title="Tap to replay">
         <div class="ring-wrap">
@@ -142,7 +143,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>Fund Security Architecture</h3>
-          <p class="muted" style="margin-top:8px;">Multi-signature cold storage reserves with admin deposit verification and $10 minimum limits.</p>
+          <p class="muted" style="margin-top:8px;">Multi-signature cold storage reserves with sender proof verification and minimum $10 deposit limit.</p>
         </div>
         <div class="card">
           <h3>Referral & Yield Structure</h3>
@@ -191,7 +192,7 @@
               <div class="timer-text"><span>1-Year</span><span id="status1y" class="muted">PAUSED</span><span id="cd1y" class="countdown" style="color:#19c37d;">365d 00:00:00</span></div>
             </div>
             <div id="stake1yLabel" class="muted">Staked: $0.00</div>
-            <div class="row" style="width:100%;"><input id="amt1y" type="number" min="10" placeholder="Min 10 USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('1y')">Stake 1Y</button></div>
+            <div class="row" style="width:100%;"><input id="amt1y" type="number" min="50" placeholder="Min 50 USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('1y')">Stake 1Y</button></div>
           </div>
         </div>
       </div>
@@ -202,14 +203,24 @@
             <h3>Deposit USDT (TRC20)</h3>
             <button class="ghost" onclick="switchTab('dashboard')">Back</button>
           </div>
-          <p class="muted" style="margin-top:6px;">Address: <strong id="depositAddrDisplay" class="gold-text"></strong></p>
+          <div class="muted">Company Deposit Address:</div>
+          <div id="depositAddrDisplay" class="gold-text addr-box" style="font-weight:700;"></div>
           <button style="margin-top:8px;" onclick="copyDepositAddr()">Copy Address</button>
+
           <div class="field" style="margin-top:12px;">
+            <label>Sender Wallet Address (جس ایڈریس سے پیسے بھیجے)</label>
+            <input id="depositSenderAddr" type="text" placeholder="T... (Your TRC20 address)" />
+          </div>
+          <div class="field">
+            <label>Transaction Hash / Proof Note (TxID / Proof)</label>
+            <input id="depositProof" type="text" placeholder="Paste TxID or transfer reference" />
+          </div>
+          <div class="field">
             <label>Deposit Amount (Min $10 USDT)</label>
             <input id="depositAmt" type="number" min="10" step="0.01" placeholder="Min 10 USDT" />
           </div>
-          <button class="primary" onclick="submitDeposit()">Submit Deposit Request</button>
-          <p class="muted" style="margin-top:8px;">Credited only after Admin approval.</p>
+          <button class="primary" onclick="submitDeposit()">Submit Deposit Proof to Admin</button>
+          <p class="muted" style="margin-top:8px;">Credited only after Admin verifies your sender address & proof.</p>
         </div>
 
         <div id="walletWithdrawBox" class="is-hidden">
@@ -265,10 +276,10 @@
           <div class="stat-box"><div class="muted">Pending Deposits</div><div id="adminPendingDeposits" class="stat-val">0</div></div>
         </div>
 
-        <h4 style="margin-top:20px;">Pending Deposit Requests</h4>
+        <h4 style="margin-top:20px;">Pending Deposit Proofs</h4>
         <div style="overflow-x:auto;margin-top:10px;">
           <table>
-            <thead><tr><th>User Email</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead>
+            <thead><tr><th>User Email</th><th>Sender Address</th><th>TxID / Proof</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead>
             <tbody id="adminDepositsBody"></tbody>
           </table>
         </div>
@@ -369,8 +380,10 @@
 
   <script>
     const ADMIN_EMAIL = "bakhtyaruk60@gmail.com";
-    const STORAGE_KEY = "aureon_vault_state_v7";
+    const STORAGE_KEY = "aureon_vault_state_v9";
     const MIN_AMOUNT = 10;
+    const MIN_STAKE_6M = 10;
+    const MIN_STAKE_1Y = 50;
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEC_6M = 180 * 86400, SEC_1Y = 365 * 86400;
 
@@ -418,6 +431,7 @@
     function togglePw(id) { const i = document.getElementById(id); i.type = i.type === "password" ? "text" : "password"; }
     function currentUser() { return state.users.find(u => u.email.toLowerCase() === (state.sessionEmail || "").toLowerCase()) || null; }
     function isAdmin(u) { return Boolean(u && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
+    function escapeHtml(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
 
     function setWalletMode(mode) {
       walletMode = mode === "withdraw" ? "withdraw" : "deposit";
@@ -428,7 +442,7 @@
     function openWalletAction(mode) {
       setWalletMode(mode);
       switchTab("wallet");
-      document.getElementById(mode === "withdraw" ? "withdrawAmt" : "depositAmt")?.focus();
+      document.getElementById(mode === "withdraw" ? "withdrawAmt" : "depositSenderAddr")?.focus();
     }
 
     function settle24hProfits() {
@@ -492,14 +506,20 @@
 
     function submitDeposit() {
       const user = currentUser();
+      const senderAddr = document.getElementById("depositSenderAddr").value.trim();
+      const proof = document.getElementById("depositProof").value.trim();
       const amt = Number(document.getElementById("depositAmt").value);
+      if (!senderAddr) return toast("Enter the sender TRC20 wallet address.");
+      if (!proof) return toast("Enter the transaction hash / proof note.");
       if (!amt || amt < MIN_AMOUNT) return toast(`Minimum deposit is $${MIN_AMOUNT} USDT.`);
       const id = `dep_${Date.now()}`;
       const date = new Date().toISOString().slice(0, 10);
-      state.deposits.unshift({ id, email: user.email, amount: amt, date, status: "PENDING" });
-      state.history.unshift({ email: user.email, date, type: "DEPOSIT", amount: `+$${amt.toFixed(2)}`, status: "PENDING APPROVAL" });
+      state.deposits.unshift({ id, email: user.email, senderAddr, proof, amount: amt, date, status: "PENDING" });
+      state.history.unshift({ email: user.email, date, type: "DEPOSIT", amount: `+$${amt.toFixed(2)}`, status: "PENDING PROOF" });
+      document.getElementById("depositSenderAddr").value = "";
+      document.getElementById("depositProof").value = "";
       document.getElementById("depositAmt").value = "";
-      saveState(); syncViews(); toast("Deposit request sent to Admin for approval.");
+      saveState(); syncViews(); toast("Deposit proof sent to Admin for approval.");
     }
 
     function approveDeposit(id, approve) {
@@ -558,11 +578,11 @@
       document.getElementById("adminPendingDeposits").textContent = String(pending.length);
 
       document.getElementById("adminDepositsBody").innerHTML = pending.length
-        ? pending.map(d => `<tr><td>${d.email}</td><td>$${d.amount.toFixed(2)}</td><td>${d.date}</td><td class="row"><button class="approve" onclick="approveDeposit('${d.id}',true)">Approve</button><button class="reject" onclick="approveDeposit('${d.id}',false)">Reject</button></td></tr>`).join("")
-        : `<tr><td colspan="4" class="muted">No pending deposit requests.</td></tr>`;
+        ? pending.map(d => `<tr><td>${escapeHtml(d.email)}</td><td>${escapeHtml(d.senderAddr || "-")}</td><td>${escapeHtml(d.proof || "-")}</td><td>$${d.amount.toFixed(2)}</td><td>${escapeHtml(d.date)}</td><td class="row"><button class="approve" onclick="approveDeposit('${d.id}',true)">Approve</button><button class="reject" onclick="approveDeposit('${d.id}',false)">Reject</button></td></tr>`).join("")
+        : `<tr><td colspan="6" class="muted">No pending deposit proofs.</td></tr>`;
 
       document.getElementById("adminUsersBody").innerHTML = state.users.map(u =>
-        `<tr><td>${u.username}</td><td>${u.email}</td><td>$${(u.balance || 0).toFixed(2)}</td><td>$${(u.stake6m || 0).toFixed(2)}</td><td>$${(u.stake1y || 0).toFixed(2)}</td></tr>`
+        `<tr><td>${escapeHtml(u.username)}</td><td>${escapeHtml(u.email)}</td><td>$${(u.balance || 0).toFixed(2)}</td><td>$${(u.stake6m || 0).toFixed(2)}</td><td>$${(u.stake1y || 0).toFixed(2)}</td></tr>`
       ).join("");
     }
 
@@ -623,8 +643,10 @@
     }
 
     function startStake(plan) {
-      const user = currentUser(), amt = Number(document.getElementById(plan === "6m" ? "amt6m" : "amt1y").value);
-      if (!amt || amt < MIN_AMOUNT) return toast(`Minimum stake is $${MIN_AMOUNT} USDT.`);
+      const user = currentUser();
+      const minStake = plan === "1y" ? MIN_STAKE_1Y : MIN_STAKE_6M;
+      const amt = Number(document.getElementById(plan === "6m" ? "amt6m" : "amt1y").value);
+      if (!amt || amt < minStake) return toast(`Minimum stake for ${plan.toUpperCase()} is $${minStake} USDT.`);
       if (user.balance < amt) return toast("Insufficient balance.");
       user.balance -= amt;
       if (!user.lastProfitAt) user.lastProfitAt = Date.now();
@@ -648,7 +670,7 @@
       const user = currentUser(), f = document.getElementById("historyFilter").value;
       const rows = state.history.filter(h => h.email === user.email && (f === "ALL" || h.type === f));
       document.getElementById("historyBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td>${r.date}</td><td>${r.type}</td><td>${r.amount}</td><td>${r.status}</td></tr>`).join("")
+        ? rows.map(r => `<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.type)}</td><td>${escapeHtml(r.amount)}</td><td>${escapeHtml(r.status)}</td></tr>`).join("")
         : `<tr><td colspan="4" class="muted">No transactions yet.</td></tr>`;
     }
 
