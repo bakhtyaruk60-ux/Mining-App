@@ -6,30 +6,21 @@
   <title>Aureon Vault — Crypto Staking & Yield Platform</title>
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #111520;
-      --surface-2: #171c2b;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f4f6fb;
-      --muted: #98a2b3;
-      --gold: #f5b942;
-      --gold-soft: rgba(245, 185, 66, 0.14);
-      --emerald: #19c37d;
-      --radius: 16px;
+      --bg: #090b10; --surface: #111520; --surface-2: #171c2b; --border: rgba(255,255,255,0.09);
+      --text: #f4f6fb; --muted: #98a2b3; --gold: #f5b942; --gold-soft: rgba(245,185,66,0.14);
+      --emerald: #19c37d; --danger: #ef4444; --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: radial-gradient(circle at top, #171c2d 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
+      color: var(--text); min-height: 100vh; line-height: 1.5;
     }
     .is-hidden { display: none !important; }
     .container { max-width: 960px; margin: 0 auto; padding: 16px 14px 64px; }
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; background: rgba(17, 21, 32, 0.92); border: 1px solid var(--border);
+      padding: 12px 16px; background: rgba(17,21,32,0.92); border: 1px solid var(--border);
       border-radius: var(--radius); backdrop-filter: blur(10px); position: sticky; top: 10px; z-index: 30;
     }
     .brand { font-weight: 800; font-size: 1rem; letter-spacing: 0.6px; color: var(--gold); white-space: nowrap; }
@@ -40,8 +31,8 @@
     }
     .menu-dropdown {
       position: absolute; right: 0; top: calc(100% + 8px); width: 245px; background: var(--surface);
-      border: 1px solid rgba(245, 185, 66, 0.28); border-radius: 14px; padding: 8px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); z-index: 40;
+      border: 1px solid rgba(245,185,66,0.28); border-radius: 14px; padding: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55); z-index: 40;
     }
     .menu-meta { padding: 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; font-size: 0.8rem; color: var(--muted); word-break: break-word; }
     .menu-item {
@@ -58,9 +49,11 @@
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
       padding: 10px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.2s ease;
     }
-    button:hover { border-color: rgba(245, 185, 66, 0.45); }
+    button:hover { border-color: rgba(245,185,66,0.45); }
     button.primary { background: linear-gradient(135deg, #f5b942, #d9931e); color: #0b0d12; border: none; }
     button.ghost { background: transparent; }
+    button.approve { background: rgba(25,195,125,0.18); border-color: var(--emerald); color: #6ee7b7; padding: 6px 10px; font-size: 0.8rem; }
+    button.reject { background: rgba(239,68,68,0.16); border-color: var(--danger); color: #fca5a5; padding: 6px 10px; font-size: 0.8rem; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-top: 14px; }
     .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--gold); }
@@ -72,8 +65,8 @@
     .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 10px; }
     .gold-ring-card {
       max-width: 420px; margin: 22px auto; padding: 28px 20px; border-radius: 24px;
-      background: linear-gradient(180deg, rgba(245, 185, 66, 0.11), rgba(17, 21, 32, 0.96));
-      border: 1px solid rgba(245, 185, 66, 0.35); box-shadow: 0 0 40px rgba(245, 185, 66, 0.12);
+      background: linear-gradient(180deg, rgba(245,185,66,0.11), rgba(17,21,32,0.96));
+      border: 1px solid rgba(245,185,66,0.35); box-shadow: 0 0 40px rgba(245,185,66,0.12);
       text-align: center; cursor: pointer;
     }
     .ring-wrap { position: relative; width: 186px; height: 186px; margin: 0 auto 14px; }
@@ -81,41 +74,26 @@
     .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
     .ring-num { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
     .ring-lbl { font-size: 0.8rem; color: var(--muted); }
-    .invested-line { border-top: 1px solid rgba(245, 185, 66, 0.22); padding-top: 14px; font-size: 1rem; font-weight: 600; }
-    .timer-box {
-      display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px;
-      border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .invested-line { border-top: 1px solid rgba(245,185,66,0.22); padding-top: 14px; font-size: 1rem; font-weight: 600; }
+    .timer-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); }
     .timer-ring { position: relative; width: 164px; height: 164px; }
     .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .timer-ring.mining svg { animation: spinGlow 7s linear infinite; }
     @keyframes spinGlow { to { transform: rotate(270deg); } }
-    .timer-text {
-      position: absolute; inset: 14px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; font-size: 0.82rem; font-weight: 700; text-align: center;
-    }
+    .timer-text { position: absolute; inset: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.82rem; font-weight: 700; text-align: center; }
     .countdown { font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--gold); font-weight: 800; line-height: 1.25; }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border);
-      background: #0c0f17; color: var(--text); margin-top: 6px;
-    }
+    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border); background: #0c0f17; color: var(--text); margin-top: 6px; }
     .field { margin-bottom: 12px; text-align: left; }
+    .inline-link-btn { background: none; border: none; color: var(--gold); padding: 4px 0 0; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .pw-wrap { position: relative; }
     .pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-42%); padding: 4px 8px; font-size: 0.8rem; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: flex;
-      align-items: center; justify-content: center; padding: 16px; z-index: 60;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; position: relative; }
     .close-btn { position: absolute; right: 14px; top: 12px; padding: 4px 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 0.78rem; font-weight: 600; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1c2436;
-      border: 1px solid var(--gold); color: var(--text); padding: 10px 18px; border-radius: 12px; z-index: 80; font-size: 0.9rem;
-    }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1c2436; border: 1px solid var(--gold); color: var(--text); padding: 10px 18px; border-radius: 12px; z-index: 80; font-size: 0.9rem; max-width: 92vw; text-align: center; }
   </style>
 </head>
 <body>
@@ -152,8 +130,7 @@
         <div class="ring-wrap">
           <svg viewBox="0 0 160 160">
             <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(245,185,66,0.18)" stroke-width="10" />
-            <circle id="usersRing" cx="80" cy="80" r="68" fill="none" stroke="#f5b942" stroke-width="10"
-              stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="427.25" />
+            <circle id="usersRing" cx="80" cy="80" r="68" fill="none" stroke="#f5b942" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="427.25" />
           </svg>
           <div class="ring-center">
             <div id="usersCount" class="ring-num">1,000,000</div>
@@ -165,7 +142,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>Fund Security Architecture</h3>
-          <p class="muted" style="margin-top:8px;">Multi-signature cold storage reserves with withdrawal verification and audit-ready ledger snapshots.</p>
+          <p class="muted" style="margin-top:8px;">Multi-signature cold storage reserves with admin deposit verification and audit-ready ledger snapshots.</p>
         </div>
         <div class="card">
           <h3>Referral & Yield Structure</h3>
@@ -197,40 +174,24 @@
             <div id="wrap6m" class="timer-ring">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7" />
-                <circle id="ring6m" cx="60" cy="60" r="50" fill="none" stroke="#f5b942" stroke-width="7"
-                  stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                <circle id="ring6m" cx="60" cy="60" r="50" fill="none" stroke="#f5b942" stroke-width="7" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
               </svg>
-              <div class="timer-text">
-                <span>6-Month</span>
-                <span id="status6m" class="muted">PAUSED</span>
-                <span id="cd6m" class="countdown">180d 00:00:00</span>
-              </div>
+              <div class="timer-text"><span>6-Month</span><span id="status6m" class="muted">PAUSED</span><span id="cd6m" class="countdown">180d 00:00:00</span></div>
             </div>
             <div id="stake6mLabel" class="muted">Staked: $0.00</div>
-            <div class="row" style="width:100%;">
-              <input id="amt6m" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" />
-              <button class="primary" onclick="startStake('6m')">Stake 6M</button>
-            </div>
+            <div class="row" style="width:100%;"><input id="amt6m" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('6m')">Stake 6M</button></div>
           </div>
 
           <div class="timer-box">
             <div id="wrap1y" class="timer-ring">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7" />
-                <circle id="ring1y" cx="60" cy="60" r="50" fill="none" stroke="#19c37d" stroke-width="7"
-                  stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                <circle id="ring1y" cx="60" cy="60" r="50" fill="none" stroke="#19c37d" stroke-width="7" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
               </svg>
-              <div class="timer-text">
-                <span>1-Year</span>
-                <span id="status1y" class="muted">PAUSED</span>
-                <span id="cd1y" class="countdown" style="color:#19c37d;">365d 00:00:00</span>
-              </div>
+              <div class="timer-text"><span>1-Year</span><span id="status1y" class="muted">PAUSED</span><span id="cd1y" class="countdown" style="color:#19c37d;">365d 00:00:00</span></div>
             </div>
             <div id="stake1yLabel" class="muted">Staked: $0.00</div>
-            <div class="row" style="width:100%;">
-              <input id="amt1y" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" />
-              <button class="primary" onclick="startStake('1y')">Stake 1Y</button>
-            </div>
+            <div class="row" style="width:100%;"><input id="amt1y" type="number" min="10" placeholder="USDT" style="margin:0;flex:1;" /><button class="primary" onclick="startStake('1y')">Stake 1Y</button></div>
           </div>
         </div>
       </div>
@@ -242,10 +203,11 @@
             <p class="muted" style="margin-top:6px;">Address: <strong id="depositAddrDisplay" class="gold-text"></strong></p>
             <button style="margin-top:8px;" onclick="copyDepositAddr()">Copy Address</button>
             <div class="field" style="margin-top:12px;">
-              <label>Simulated Deposit Amount (USDT)</label>
+              <label>Deposit Amount (USDT)</label>
               <input id="depositAmt" type="number" min="10" placeholder="e.g. 250" />
             </div>
             <button class="primary" onclick="submitDeposit()">Submit Deposit Request</button>
+            <p class="muted" style="margin-top:8px;">Balance updates only after Admin approval.</p>
           </div>
           <div>
             <h3>Withdraw USDT</h3>
@@ -284,15 +246,8 @@
         <h3>Helpline & Tutorial Guide</h3>
         <p class="muted" style="margin-top:4px;">Official Contact: <strong class="gold-text">Bakhtyaruk60@gmail.com</strong></p>
         <div class="grid-2" style="margin-top:14px;">
-          <div>
-            <h4>Video Walkthrough</h4>
-            <a id="ytLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"><button class="primary" style="margin-top:8px;">Open YouTube Guide</button></a>
-          </div>
-          <div>
-            <h4>Send Support Ticket</h4>
-            <textarea id="ticketMsg" rows="3" placeholder="Describe your issue..."></textarea>
-            <button style="margin-top:8px;" onclick="sendTicket()">Send to Bakhtyaruk60@gmail.com</button>
-          </div>
+          <div><h4>Video Walkthrough</h4><a id="ytLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"><button class="primary" style="margin-top:8px;">Open YouTube Guide</button></a></div>
+          <div><h4>Send Support Ticket</h4><textarea id="ticketMsg" rows="3" placeholder="Describe your issue..."></textarea><button style="margin-top:8px;" onclick="sendTicket()">Send to Bakhtyaruk60@gmail.com</button></div>
         </div>
       </div>
 
@@ -301,10 +256,18 @@
         <div class="grid-3" style="margin-top:12px;">
           <div class="stat-box"><div class="muted">Registered Users</div><div id="adminUsersCount" class="stat-val">0</div></div>
           <div class="stat-box"><div class="muted">Total Staked (6M + 1Y)</div><div id="adminTotalStaked" class="stat-val">$0.00</div></div>
-          <div class="stat-box"><div class="muted">Total User Balances</div><div id="adminTotalBalance" class="stat-val">$0.00</div></div>
+          <div class="stat-box"><div class="muted">Pending Deposits</div><div id="adminPendingDeposits" class="stat-val">0</div></div>
         </div>
 
-        <div class="grid-2" style="margin-top:14px;">
+        <h4 style="margin-top:20px;">Pending Deposit Requests</h4>
+        <div style="overflow-x:auto;margin-top:10px;">
+          <table>
+            <thead><tr><th>User Email</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="adminDepositsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px;">
           <div class="field"><label>Daily Profit Rate (%)</label><input id="adminRate" type="number" step="0.01" /></div>
           <div class="field"><label>Deposit TRC20 Address</label><input id="adminAddr" type="text" /></div>
           <div class="field"><label>YouTube Tutorial URL</label><input id="adminYt" type="text" /></div>
@@ -313,26 +276,27 @@
 
         <h4 style="margin-top:20px;">Users & Staking Overview</h4>
         <div style="overflow-x:auto;margin-top:10px;">
-          <table>
-            <thead><tr><th>User</th><th>Email</th><th>Balance</th><th>6M Stake</th><th>1Y Stake</th></tr></thead>
-            <tbody id="adminUsersBody"></tbody>
-          </table>
+          <table><thead><tr><th>User</th><th>Email</th><th>Balance</th><th>6M Stake</th><th>1Y Stake</th></tr></thead><tbody id="adminUsersBody"></tbody></table>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- MODALS -->
+  <!-- LOGIN MODAL (Username recovery under Email, Password reset under Password) -->
   <div id="loginModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'loginModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('loginModal')">×</button>
       <h3>Login</h3>
       <form onsubmit="handleLogin(event)" style="margin-top:12px;">
-        <div class="field"><label>Email</label><input id="loginEmail" type="email" required /></div>
-        <div class="field"><label>Password</label><div class="pw-wrap"><input id="loginPassword" type="password" required /><button type="button" class="pw-toggle" onclick="togglePw('loginPassword')">Show</button></div></div>
-        <div class="row" style="justify-content:space-between;margin-bottom:12px;">
-          <button type="button" class="ghost" onclick="switchModal('loginModal','resetModal')">Forgot Password?</button>
-          <button type="button" class="ghost" onclick="switchModal('loginModal','usernameModal')">Forgot Username?</button>
+        <div class="field">
+          <label>Email</label>
+          <input id="loginEmail" type="email" required />
+          <button type="button" class="inline-link-btn" onclick="switchModal('loginModal','usernameModal')">Recover Username (Email OTP)</button>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap"><input id="loginPassword" type="password" required /><button type="button" class="pw-toggle" onclick="togglePw('loginPassword')">Show</button></div>
+          <button type="button" class="inline-link-btn" onclick="switchModal('loginModal','resetModal')">Reset Password (Email OTP)</button>
         </div>
         <button class="primary" style="width:100%;" type="submit">Sign In</button>
       </form>
@@ -353,53 +317,70 @@
     </div>
   </div>
 
+  <!-- RESET PASSWORD WITH OTP -->
   <div id="resetModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'resetModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('resetModal')">×</button>
       <h3>Reset Password</h3>
-      <div class="field" style="margin-top:10px;"><input id="resetIdentifier" placeholder="Email or Username" /></div>
-      <div class="field"><div class="pw-wrap"><input id="resetNewPw" type="password" placeholder="New password" /><button type="button" class="pw-toggle" onclick="togglePw('resetNewPw')">Show</button></div></div>
-      <button class="primary" style="width:100%;" onclick="handleResetPassword()">Update Password</button>
+      <div class="field" style="margin-top:10px;">
+        <label>Registered Email</label>
+        <div class="row" style="gap:8px;margin-top:6px;">
+          <input id="resetEmail" type="email" placeholder="you@example.com" style="margin:0;flex:1;" />
+          <button type="button" onclick="sendOtp('reset')">Send OTP</button>
+        </div>
+      </div>
+      <div class="field"><label>Email OTP Code</label><input id="resetOtpInput" placeholder="6-digit OTP" /></div>
+      <div class="field"><label>New Password</label><div class="pw-wrap"><input id="resetNewPw" type="password" placeholder="Min 6 characters" /><button type="button" class="pw-toggle" onclick="togglePw('resetNewPw')">Show</button></div></div>
+      <button class="primary" style="width:100%;" onclick="handleResetPassword()">Verify OTP & Update Password</button>
     </div>
   </div>
 
+  <!-- RECOVER USERNAME WITH OTP -->
   <div id="usernameModal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'usernameModal')">
     <div class="modal">
       <button class="close-btn" onclick="closeModal('usernameModal')">×</button>
       <h3>Recover Username</h3>
-      <div class="field" style="margin-top:10px;"><input id="recoverEmail" type="email" placeholder="Registered Email" /></div>
-      <button class="primary" style="width:100%;" onclick="handleRecoverUsername()">Find Username</button>
+      <div class="field" style="margin-top:10px;">
+        <label>Registered Email</label>
+        <div class="row" style="gap:8px;margin-top:6px;">
+          <input id="recoverEmail" type="email" placeholder="you@example.com" style="margin:0;flex:1;" />
+          <button type="button" onclick="sendOtp('username')">Send OTP</button>
+        </div>
+      </div>
+      <div class="field"><label>Email OTP Code</label><input id="recoverOtpInput" placeholder="6-digit OTP" /></div>
+      <button class="primary" style="width:100%;" onclick="handleRecoverUsername()">Verify OTP & Reveal Username</button>
     </div>
   </div>
 
   <script>
     const ADMIN_EMAIL = "bakhtyaruk60@gmail.com";
-    const STORAGE_KEY = "aureon_vault_state_v3";
-    const SEC_6M = 180 * 86400;
-    const SEC_1Y = 365 * 86400;
+    const STORAGE_KEY = "aureon_vault_state_v4";
+    const SEC_6M = 180 * 86400, SEC_1Y = 365 * 86400;
 
     const defaultState = {
       settings: { dailyRate: 0.2, depositAddr: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE", youtubeUrl: "https://www.youtube.com" },
       users: [{ name: "Admin", username: "admin", email: ADMIN_EMAIL, password: "ChangeMe123!", balance: 1000, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0 }],
+      deposits: [],
       sessionEmail: null,
       history: []
     };
 
     let state = loadState();
     let activeTab = "dashboard";
+    const otpStore = {};
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
         const p = JSON.parse(raw);
-        return { ...defaultState, ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+        return { ...defaultState, ...p, deposits: p.deposits || [], settings: { ...defaultState.settings, ...(p.settings || {}) } };
       } catch { return structuredClone(defaultState); }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function toast(msg) {
       const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
-      document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+      document.body.appendChild(el); setTimeout(() => el.remove(), 4200);
     }
     function setHidden(id, h) { const el = document.getElementById(id); if (el) { el.classList.toggle("is-hidden", h); el.style.display = h ? "none" : ""; } }
     function toggleMenu(e) { e.stopPropagation(); document.getElementById("navDropdown")?.classList.toggle("is-hidden"); }
@@ -412,6 +393,68 @@
     function currentUser() { return state.users.find(u => u.email.toLowerCase() === (state.sessionEmail || "").toLowerCase()) || null; }
     function isAdmin(u) { return Boolean(u && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
 
+    function sendOtp(purpose) {
+      const email = document.getElementById(purpose === "reset" ? "resetEmail" : "recoverEmail").value.trim().toLowerCase();
+      const user = state.users.find(u => u.email.toLowerCase() === email);
+      if (!user) return toast("Email not found.");
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      otpStore[`${purpose}:${email}`] = { code, expires: Date.now() + 5 * 60 * 1000 };
+      // Connect EmailJS / Supabase Edge Function here for real inbox delivery.
+      toast(`Demo OTP for ${email}: ${code} (connect email service for inbox)`);
+    }
+
+    function verifyOtp(purpose, email, code) {
+      const rec = otpStore[`${purpose}:${email}`];
+      if (!rec || Date.now() > rec.expires || rec.code !== code.trim()) return false;
+      delete otpStore[`${purpose}:${email}`];
+      return true;
+    }
+
+    function handleResetPassword() {
+      const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      const code = document.getElementById("resetOtpInput").value;
+      const pw = document.getElementById("resetNewPw").value;
+      const user = state.users.find(u => u.email.toLowerCase() === email);
+      if (!user) return toast("User not found.");
+      if (!verifyOtp("reset", email, code)) return toast("Invalid or expired OTP.");
+      if (pw.length < 6) return toast("Password must be at least 6 characters.");
+      user.password = pw; saveState(); closeModal("resetModal"); toast("Password updated.");
+    }
+
+    function handleRecoverUsername() {
+      const email = document.getElementById("recoverEmail").value.trim().toLowerCase();
+      const code = document.getElementById("recoverOtpInput").value;
+      const user = state.users.find(u => u.email.toLowerCase() === email);
+      if (!user) return toast("User not found.");
+      if (!verifyOtp("username", email, code)) return toast("Invalid or expired OTP.");
+      closeModal("usernameModal"); toast(`Your username: ${user.username}`);
+    }
+
+    function submitDeposit() {
+      const user = currentUser();
+      const amt = Number(document.getElementById("depositAmt").value);
+      if (!amt || amt <= 0) return toast("Enter a valid amount.");
+      const id = `dep_${Date.now()}`;
+      const date = new Date().toISOString().slice(0, 10);
+      state.deposits.unshift({ id, email: user.email, amount: amt, date, status: "PENDING" });
+      state.history.unshift({ email: user.email, date, type: "DEPOSIT", amount: `+$${amt.toFixed(2)}`, status: "PENDING APPROVAL" });
+      document.getElementById("depositAmt").value = "";
+      saveState(); syncViews(); toast("Deposit request sent to Admin for approval.");
+    }
+
+    function approveDeposit(id, approve) {
+      if (!isAdmin(currentUser())) return toast("Unauthorized.");
+      const dep = state.deposits.find(d => d.id === id);
+      if (!dep || dep.status !== "PENDING") return;
+      dep.status = approve ? "APPROVED" : "REJECTED";
+      if (approve) {
+        const user = state.users.find(u => u.email.toLowerCase() === dep.email.toLowerCase());
+        if (user) user.balance = (user.balance || 0) + dep.amount;
+      }
+      state.history.unshift({ email: dep.email, date: new Date().toISOString().slice(0, 10), type: "DEPOSIT", amount: `${approve ? "+" : ""}$${dep.amount.toFixed(2)}`, status: dep.status });
+      saveState(); syncViews(); toast(`Deposit ${dep.status.toLowerCase()}.`);
+    }
+
     function formatRemaining(endTs) {
       const rem = Math.max(0, Math.floor((endTs - Date.now()) / 1000));
       const d = Math.floor(rem / 86400);
@@ -422,44 +465,37 @@
     }
 
     function tickTimers() {
-      const user = currentUser();
-      if (!user) return;
-      const circ = 314.16;
-      const active6m = user.end6m > Date.now();
-      const active1y = user.end1y > Date.now();
-
+      const user = currentUser(); if (!user) return;
+      const circ = 314.16, active6m = user.end6m > Date.now(), active1y = user.end1y > Date.now();
       document.getElementById("status6m").textContent = active6m ? "MINING" : "PAUSED";
       document.getElementById("status1y").textContent = active1y ? "MINING" : "PAUSED";
       document.getElementById("wrap6m").classList.toggle("mining", active6m);
       document.getElementById("wrap1y").classList.toggle("mining", active1y);
-
       document.getElementById("cd6m").textContent = active6m ? formatRemaining(user.end6m) : "180d 00:00:00";
       document.getElementById("cd1y").textContent = active1y ? formatRemaining(user.end1y) : "365d 00:00:00";
-
-      const p6 = active6m ? Math.max(0, Math.min(1, (user.end6m - Date.now()) / (SEC_6M * 1000))) : 1;
-      const p1 = active1y ? Math.max(0, Math.min(1, (user.end1y - Date.now()) / (SEC_1Y * 1000))) : 1;
-      document.getElementById("ring6m").style.strokeDashoffset = circ * p6;
-      document.getElementById("ring1y").style.strokeDashoffset = circ * p1;
+      document.getElementById("ring6m").style.strokeDashoffset = circ * (active6m ? Math.max(0, Math.min(1, (user.end6m - Date.now()) / (SEC_6M * 1000))) : 1);
+      document.getElementById("ring1y").style.strokeDashoffset = circ * (active1y ? Math.max(0, Math.min(1, (user.end1y - Date.now()) / (SEC_1Y * 1000))) : 1);
     }
 
     function renderAdminPanel() {
+      const pending = state.deposits.filter(d => d.status === "PENDING");
       const totalStaked = state.users.reduce((s, u) => s + (u.stake6m || 0) + (u.stake1y || 0), 0);
-      const totalBal = state.users.reduce((s, u) => s + (u.balance || 0), 0);
       document.getElementById("adminUsersCount").textContent = String(state.users.length);
       document.getElementById("adminTotalStaked").textContent = `$${totalStaked.toFixed(2)}`;
-      document.getElementById("adminTotalBalance").textContent = `$${totalBal.toFixed(2)}`;
+      document.getElementById("adminPendingDeposits").textContent = String(pending.length);
+
+      document.getElementById("adminDepositsBody").innerHTML = pending.length
+        ? pending.map(d => `<tr><td>${d.email}</td><td>$${d.amount.toFixed(2)}</td><td>${d.date}</td><td class="row"><button class="approve" onclick="approveDeposit('${d.id}',true)">Approve</button><button class="reject" onclick="approveDeposit('${d.id}',false)">Reject</button></td></tr>`).join("")
+        : `<tr><td colspan="4" class="muted">No pending deposit requests.</td></tr>`;
+
       document.getElementById("adminUsersBody").innerHTML = state.users.map(u =>
         `<tr><td>${u.username}</td><td>${u.email}</td><td>$${(u.balance || 0).toFixed(2)}</td><td>$${(u.stake6m || 0).toFixed(2)}</td><td>$${(u.stake1y || 0).toFixed(2)}</td></tr>`
       ).join("");
     }
 
     function syncViews() {
-      const user = currentUser();
-      const loggedIn = Boolean(user);
-      setHidden("landingView", loggedIn);
-      setHidden("appView", !loggedIn);
-      setHidden("guestActions", loggedIn);
-      setHidden("authActions", !loggedIn);
+      const user = currentUser(), loggedIn = Boolean(user);
+      setHidden("landingView", loggedIn); setHidden("appView", !loggedIn); setHidden("guestActions", loggedIn); setHidden("authActions", !loggedIn);
       if (!loggedIn) return animateCommunityStats();
 
       document.getElementById("userBadge").textContent = `${user.username} • ${user.email}`;
@@ -471,23 +507,16 @@
       document.getElementById("refLinkInput").value = `${location.origin}${location.pathname}?ref=${encodeURIComponent(user.username)}`;
       document.getElementById("stake6mLabel").textContent = `Staked: $${(user.stake6m || 0).toFixed(2)}`;
       document.getElementById("stake1yLabel").textContent = `Staked: $${(user.stake1y || 0).toFixed(2)}`;
-
       document.getElementById("adminRate").value = state.settings.dailyRate;
       document.getElementById("adminAddr").value = state.settings.depositAddr;
       document.getElementById("adminYt").value = state.settings.youtubeUrl;
-
-      renderAdminPanel();
-      renderHistory();
-      tickTimers();
-      switchTab(activeTab);
+      renderAdminPanel(); renderHistory(); tickTimers(); switchTab(activeTab);
     }
 
     function handleRegister(e) {
       e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const username = document.getElementById("regUsername").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const password = document.getElementById("regPassword").value;
+      const name = document.getElementById("regName").value.trim(), username = document.getElementById("regUsername").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase(), password = document.getElementById("regPassword").value;
       if (state.users.some(u => u.email.toLowerCase() === email || u.username.toLowerCase() === username.toLowerCase())) return toast("Email or username already exists.");
       state.users.push({ name, username, email, password, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0 });
       state.sessionEmail = email; activeTab = "dashboard"; saveState(); closeModal("registerModal"); syncViews();
@@ -495,41 +524,25 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase(), password = document.getElementById("loginPassword").value;
       const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
       if (!user) return toast("Invalid email or password.");
       state.sessionEmail = user.email; activeTab = "dashboard"; saveState(); closeModal("loginModal"); syncViews();
     }
 
     function logout() { state.sessionEmail = null; activeTab = "dashboard"; saveState(); syncViews(); }
-    function handleResetPassword() {
-      const id = document.getElementById("resetIdentifier").value.trim().toLowerCase();
-      const pw = document.getElementById("resetNewPw").value;
-      const u = state.users.find(x => x.email.toLowerCase() === id || x.username.toLowerCase() === id);
-      if (!u || pw.length < 6) return toast("User not found or password too short.");
-      u.password = pw; saveState(); closeModal("resetModal"); toast("Password updated.");
-    }
-    function handleRecoverUsername() {
-      const email = document.getElementById("recoverEmail").value.trim().toLowerCase();
-      const u = state.users.find(x => x.email.toLowerCase() === email);
-      toast(u ? `Username: ${u.username}` : "No account found.");
-    }
     function selectMenuTab(tab) { switchTab(tab); document.getElementById("navDropdown")?.classList.add("is-hidden"); }
     function openWalletAction(mode) { switchTab("wallet"); document.getElementById(mode === "deposit" ? "depositAmt" : "withdrawAmt")?.focus(); }
     function switchTab(tab) {
       activeTab = tab;
       for (const t of ["dashboard", "wallet", "referrals", "history", "support", "admin"]) {
-        setHidden(`view-${t}`, t !== tab);
-        document.getElementById(`m-${t}`)?.classList.toggle("active", t === tab);
+        setHidden(`view-${t}`, t !== tab); document.getElementById(`m-${t}`)?.classList.toggle("active", t === tab);
       }
-      const labels = { dashboard: "Dashboard", wallet: "Wallet", referrals: "Referrals", history: "History", support: "Helpline", admin: "Admin" };
-      document.getElementById("currentNavLabel").textContent = labels[tab] || "Menu";
+      document.getElementById("currentNavLabel").textContent = ({ dashboard: "Dashboard", wallet: "Wallet", referrals: "Referrals", history: "History", support: "Helpline", admin: "Admin" })[tab] || "Menu";
     }
 
     function startStake(plan) {
-      const user = currentUser();
-      const amt = Number(document.getElementById(plan === "6m" ? "amt6m" : "amt1y").value);
+      const user = currentUser(), amt = Number(document.getElementById(plan === "6m" ? "amt6m" : "amt1y").value);
       if (!amt || amt <= 0 || user.balance < amt) return toast("Insufficient balance.");
       user.balance -= amt;
       if (plan === "6m") { user.stake6m = (user.stake6m || 0) + amt; user.end6m = Date.now() + SEC_6M * 1000; }
@@ -538,16 +551,8 @@
       saveState(); syncViews(); toast(`Mining started (${plan.toUpperCase()}).`);
     }
 
-    function submitDeposit() {
-      const user = currentUser(); const amt = Number(document.getElementById("depositAmt").value);
-      if (!amt || amt <= 0) return toast("Enter a valid amount.");
-      user.balance += amt;
-      state.history.unshift({ email: user.email, date: new Date().toISOString().slice(0, 10), type: "DEPOSIT", amount: `+$${amt.toFixed(2)}`, status: "CREDITED" });
-      saveState(); syncViews(); toast("Deposit recorded.");
-    }
-
     function submitWithdraw() {
-      const user = currentUser(); const addr = document.getElementById("withdrawAddr").value.trim(); const amt = Number(document.getElementById("withdrawAmt").value);
+      const user = currentUser(), addr = document.getElementById("withdrawAddr").value.trim(), amt = Number(document.getElementById("withdrawAmt").value);
       if (!addr || !amt || amt <= 0 || user.balance < amt) return toast("Check address and balance.");
       user.balance -= amt;
       state.history.unshift({ email: user.email, date: new Date().toISOString().slice(0, 10), type: "WITHDRAW", amount: `-$${amt.toFixed(2)}`, status: "PENDING" });
@@ -555,7 +560,7 @@
     }
 
     function renderHistory() {
-      const user = currentUser(); const f = document.getElementById("historyFilter").value;
+      const user = currentUser(), f = document.getElementById("historyFilter").value;
       const rows = state.history.filter(h => h.email === user.email && (f === "ALL" || h.type === f));
       document.getElementById("historyBody").innerHTML = rows.length
         ? rows.map(r => `<tr><td>${r.date}</td><td>${r.type}</td><td>${r.amount}</td><td>${r.status}</td></tr>`).join("")
@@ -573,22 +578,11 @@
       saveState(); syncViews(); toast("Settings saved.");
     }
 
-    function getCommunityTargets() {
-      const extraUsers = Math.max(0, state.users.length - 1);
-      const totalStaked = state.users.reduce((sum, u) => sum + (u.stake6m || 0) + (u.stake1y || 0), 0);
-      return {
-        targetUsers: 1000000 + extraUsers,
-        targetInvested: 50000000 + Math.round(totalStaked)
-      };
-    }
-
     function animateCommunityStats() {
-      const ring = document.getElementById("usersRing");
-      const usersEl = document.getElementById("usersCount");
-      const invEl = document.getElementById("investedCount");
-      const { targetUsers, targetInvested } = getCommunityTargets();
-      const startUsers = Math.max(0, targetUsers - 80000);
-      const startInvested = Math.max(0, targetInvested - 4000000);
+      const ring = document.getElementById("usersRing"), usersEl = document.getElementById("usersCount"), invEl = document.getElementById("investedCount");
+      const targetUsers = 1000000 + Math.max(0, state.users.length - 1);
+      const targetInvested = 50000000 + Math.round(state.users.reduce((sum, u) => sum + (u.stake6m || 0) + (u.stake1y || 0), 0));
+      const startUsers = Math.max(0, targetUsers - 80000), startInvested = Math.max(0, targetInvested - 4000000);
       const circ = 427.25, start = performance.now(), dur = 1200;
       function frame(now) {
         const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
