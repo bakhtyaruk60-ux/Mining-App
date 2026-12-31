@@ -86,12 +86,16 @@
       display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px;
       border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border);
     }
-    .timer-ring { position: relative; width: 138px; height: 138px; }
+    .timer-ring { position: relative; width: 164px; height: 164px; }
     .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .timer-ring.mining svg { animation: spinGlow 7s linear infinite; }
     @keyframes spinGlow { to { transform: rotate(270deg); } }
-    .timer-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 700; text-align: center; }
-    .countdown { font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--gold); font-weight: 800; }
+    .timer-text {
+      position: absolute; inset: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 0.82rem; font-weight: 700; text-align: center;
+    }
+    .countdown { font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--gold); font-weight: 800; line-height: 1.25; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border);
       background: #0c0f17; color: var(--text); margin-top: 6px;
@@ -152,11 +156,11 @@
               stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="427.25" />
           </svg>
           <div class="ring-center">
-            <div id="usersCount" class="ring-num">920,000</div>
+            <div id="usersCount" class="ring-num">1,000,000</div>
             <div class="ring-lbl">Active Users</div>
           </div>
         </div>
-        <div class="invested-line">Total Invested: <span id="investedCount" class="emerald-text">$46,000,000</span>+ USDT</div>
+        <div class="invested-line">Total Invested: <span id="investedCount" class="emerald-text">$50,000,000</span>+ USDT</div>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -192,8 +196,8 @@
           <div class="timer-box">
             <div id="wrap6m" class="timer-ring">
               <svg viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
-                <circle id="ring6m" cx="60" cy="60" r="50" fill="none" stroke="#f5b942" stroke-width="8"
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7" />
+                <circle id="ring6m" cx="60" cy="60" r="50" fill="none" stroke="#f5b942" stroke-width="7"
                   stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
               </svg>
               <div class="timer-text">
@@ -212,8 +216,8 @@
           <div class="timer-box">
             <div id="wrap1y" class="timer-ring">
               <svg viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
-                <circle id="ring1y" cx="60" cy="60" r="50" fill="none" stroke="#19c37d" stroke-width="8"
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7" />
+                <circle id="ring1y" cx="60" cy="60" r="50" fill="none" stroke="#19c37d" stroke-width="7"
                   stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
               </svg>
               <div class="timer-text">
@@ -569,13 +573,27 @@
       saveState(); syncViews(); toast("Settings saved.");
     }
 
+    function getCommunityTargets() {
+      const extraUsers = Math.max(0, state.users.length - 1);
+      const totalStaked = state.users.reduce((sum, u) => sum + (u.stake6m || 0) + (u.stake1y || 0), 0);
+      return {
+        targetUsers: 1000000 + extraUsers,
+        targetInvested: 50000000 + Math.round(totalStaked)
+      };
+    }
+
     function animateCommunityStats() {
-      const ring = document.getElementById("usersRing"), usersEl = document.getElementById("usersCount"), invEl = document.getElementById("investedCount");
-      const circ = 427.25, start = performance.now(), dur = 1500;
+      const ring = document.getElementById("usersRing");
+      const usersEl = document.getElementById("usersCount");
+      const invEl = document.getElementById("investedCount");
+      const { targetUsers, targetInvested } = getCommunityTargets();
+      const startUsers = Math.max(0, targetUsers - 80000);
+      const startInvested = Math.max(0, targetInvested - 4000000);
+      const circ = 427.25, start = performance.now(), dur = 1200;
       function frame(now) {
         const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
-        usersEl.textContent = Math.round(920000 + 80000 * e).toLocaleString();
-        invEl.textContent = `$${Math.round(46000000 + 4000000 * e).toLocaleString()}`;
+        usersEl.textContent = Math.round(startUsers + (targetUsers - startUsers) * e).toLocaleString();
+        invEl.textContent = `$${Math.round(startInvested + (targetInvested - startInvested) * e).toLocaleString()}`;
         ring.style.strokeDashoffset = circ * (1 - e);
         if (p < 1) requestAnimationFrame(frame);
       }
