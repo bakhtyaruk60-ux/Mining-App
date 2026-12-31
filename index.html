@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aureon Vault — Crypto Staking & Yield Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #090b10; --surface: #111520; --surface-2: #171c2b; --border: rgba(255,255,255,0.09);
@@ -318,12 +319,12 @@
       <form onsubmit="handleLogin(event)" style="margin-top:12px;">
         <div class="field">
           <label>Email</label>
-          <input id="loginEmail" type="email" required />
+          <input id="loginEmail" type="email" autocomplete="email" required />
           <button type="button" class="inline-link-btn" onclick="switchModal('loginModal','usernameModal')">Recover Username (Email OTP)</button>
         </div>
         <div class="field">
           <label>Password</label>
-          <div class="pw-wrap"><input id="loginPassword" type="password" required /><button type="button" class="pw-toggle" onclick="togglePw('loginPassword')">Show</button></div>
+          <div class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required /><button type="button" class="pw-toggle" onclick="togglePw('loginPassword')">Show</button></div>
           <button type="button" class="inline-link-btn" onclick="switchModal('loginModal','resetModal')">Reset Password (Email OTP)</button>
         </div>
         <button class="primary" style="width:100%;" type="submit">Sign In</button>
@@ -338,8 +339,8 @@
       <form onsubmit="handleRegister(event)" style="margin-top:12px;">
         <div class="field"><label>Full Name</label><input id="regName" required /></div>
         <div class="field"><label>Username</label><input id="regUsername" required /></div>
-        <div class="field"><label>Email</label><input id="regEmail" type="email" required /></div>
-        <div class="field"><label>Password</label><div class="pw-wrap"><input id="regPassword" type="password" required minlength="6" /><button type="button" class="pw-toggle" onclick="togglePw('regPassword')">Show</button></div></div>
+        <div class="field"><label>Email</label><input id="regEmail" type="email" autocomplete="email" required /></div>
+        <div class="field"><label>Password</label><div class="pw-wrap"><input id="regPassword" type="password" autocomplete="new-password" required minlength="6" /><button type="button" class="pw-toggle" onclick="togglePw('regPassword')">Show</button></div></div>
         <button class="primary" style="width:100%;" type="submit">Register</button>
       </form>
     </div>
@@ -352,12 +353,12 @@
       <div class="field" style="margin-top:10px;">
         <label>Registered Email</label>
         <div class="row" style="gap:8px;margin-top:6px;">
-          <input id="resetEmail" type="email" placeholder="you@example.com" style="margin:0;flex:1;" />
+          <input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com" style="margin:0;flex:1;" />
           <button type="button" onclick="sendOtp('reset')">Send OTP</button>
         </div>
       </div>
-      <div class="field"><label>Email OTP Code</label><input id="resetOtpInput" placeholder="6-digit OTP" /></div>
-      <div class="field"><label>New Password</label><div class="pw-wrap"><input id="resetNewPw" type="password" placeholder="Min 6 characters" /><button type="button" class="pw-toggle" onclick="togglePw('resetNewPw')">Show</button></div></div>
+      <div class="field"><label>Email OTP Code</label><input id="resetOtpInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP" /></div>
+      <div class="field"><label>New Password</label><div class="pw-wrap"><input id="resetNewPw" type="password" autocomplete="new-password" placeholder="Min 6 characters" /><button type="button" class="pw-toggle" onclick="togglePw('resetNewPw')">Show</button></div></div>
       <button class="primary" style="width:100%;" onclick="handleResetPassword()">Verify OTP & Update Password</button>
     </div>
   </div>
@@ -369,12 +370,12 @@
       <div class="field" style="margin-top:10px;">
         <label>Registered Email</label>
         <div class="row" style="gap:8px;margin-top:6px;">
-          <input id="recoverEmail" type="email" placeholder="you@example.com" style="margin:0;flex:1;" />
+          <input id="recoverEmail" type="email" autocomplete="email" placeholder="you@example.com" style="margin:0;flex:1;" />
           <button type="button" onclick="sendOtp('username')">Send OTP</button>
         </div>
       </div>
-      <div class="field"><label>Email OTP Code</label><input id="recoverOtpInput" placeholder="6-digit OTP" /></div>
-      <button class="primary" style="width:100%;" onclick="handleRecoverUsername()">Verify OTP & Reveal Username</button>
+      <div class="field"><label>Email OTP Code</label><input id="recoverOtpInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP" /></div>
+      <button class="primary" style="width:100%;" onclick="handleRecoverUsername()">Verify OTP & Sign In</button>
     </div>
   </div>
 
@@ -387,6 +388,15 @@
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEC_6M = 180 * 86400, SEC_1Y = 365 * 86400;
 
+    // SUPABASE REAL OTP CONFIG (sirf ye 2 values apni lagayen)
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_REF"))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: { detectSessionInUrl: false, persistSession: true, autoRefreshToken: true }
+        })
+      : null;
+
     const defaultState = {
       settings: {
         dailyRate: 0.2,
@@ -397,7 +407,7 @@
         refL3: 0.2,
         refEnabled: true
       },
-      users: [{ name: "Admin", username: "admin", email: ADMIN_EMAIL, password: "ChangeMe123!", balance: 1000, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 }],
+      users: [{ name: "Admin", username: "admin", email: ADMIN_EMAIL, balance: 1000, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 }],
       deposits: [],
       sessionEmail: null,
       history: []
@@ -406,7 +416,14 @@
     let state = loadState();
     let activeTab = "dashboard";
     let walletMode = "deposit";
-    const otpStore = {};
+
+    function ensureSupabase() {
+      if (!supabaseClient) {
+        toast("Supabase URL / Anon Key set nahi hai. Pehle code mein apni keys lagayen.");
+        return false;
+      }
+      return true;
+    }
 
     function loadState() {
       try {
@@ -468,40 +485,83 @@
       if (changed) saveState();
     }
 
-    function sendOtp(purpose) {
-      const email = document.getElementById(purpose === "reset" ? "resetEmail" : "recoverEmail").value.trim().toLowerCase();
-      const user = state.users.find(u => u.email.toLowerCase() === email);
-      if (!user) return toast("Email not found.");
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      otpStore[`${purpose}:${email}`] = { code, expires: Date.now() + 5 * 60 * 1000 };
-      toast(`Demo OTP for ${email}: ${code} (connect email service for inbox)`);
+    // REAL SUPABASE OTP (no demo OTP, no console/toast code leak)
+    async function sendOtp(purpose) {
+      if (!ensureSupabase()) return;
+      const inputId = purpose === "reset" ? "resetEmail" : "recoverEmail";
+      const email = document.getElementById(inputId).value.trim().toLowerCase();
+      if (!email) return toast("Enter a valid email address.");
+
+      if (purpose === "reset") {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+        if (error) return toast("Could not send reset OTP. Check email and try again.");
+        return toast("6-digit reset OTP sent to your email inbox.");
+      }
+
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: false }
+      });
+      if (error) return toast("Could not send OTP. Check email and try again.");
+      toast("6-digit verification OTP sent to your email inbox.");
     }
 
-    function verifyOtp(purpose, email, code) {
-      const rec = otpStore[`${purpose}:${email}`];
-      if (!rec || Date.now() > rec.expires || rec.code !== code.trim()) return false;
-      delete otpStore[`${purpose}:${email}`];
-      return true;
-    }
-
-    function handleResetPassword() {
+    async function handleResetPassword() {
+      if (!ensureSupabase()) return;
       const email = document.getElementById("resetEmail").value.trim().toLowerCase();
-      const code = document.getElementById("resetOtpInput").value;
-      const pw = document.getElementById("resetNewPw").value;
-      const user = state.users.find(u => u.email.toLowerCase() === email);
-      if (!user) return toast("User not found.");
-      if (!verifyOtp("reset", email, code)) return toast("Invalid or expired OTP.");
-      if (pw.length < 6) return toast("Password must be at least 6 characters.");
-      user.password = pw; saveState(); closeModal("resetModal"); toast("Password updated.");
+      const otpInput = document.getElementById("resetOtpInput");
+      const pwInput = document.getElementById("resetNewPw");
+      const token = otpInput.value.trim();
+      const newPassword = pwInput.value;
+      otpInput.value = "";
+      pwInput.value = "";
+
+      if (!email || !token) return toast("Enter email and OTP code.");
+      if (newPassword.length < 6) return toast("Password must be at least 6 characters.");
+
+      const { error: verifyError } = await supabaseClient.auth.verifyOtp({
+        email,
+        token,
+        type: "recovery"
+      });
+      if (verifyError) return toast("Invalid or expired OTP.");
+
+      const { error: updateError } = await supabaseClient.auth.updateUser({ password: newPassword });
+      if (updateError) return toast("Could not update password.");
+
+      closeModal("resetModal");
+      toast("Password updated via Supabase OTP.");
     }
 
-    function handleRecoverUsername() {
+    async function handleRecoverUsername() {
+      if (!ensureSupabase()) return;
       const email = document.getElementById("recoverEmail").value.trim().toLowerCase();
-      const code = document.getElementById("recoverOtpInput").value;
-      const user = state.users.find(u => u.email.toLowerCase() === email);
-      if (!user) return toast("User not found.");
-      if (!verifyOtp("username", email, code)) return toast("Invalid or expired OTP.");
-      closeModal("usernameModal"); toast(`Your username: ${user.username}`);
+      const otpInput = document.getElementById("recoverOtpInput");
+      const token = otpInput.value.trim();
+      otpInput.value = "";
+
+      if (!email || !token) return toast("Enter email and OTP code.");
+
+      const { data, error } = await supabaseClient.auth.verifyOtp({
+        email,
+        token,
+        type: "email"
+      });
+      if (error) return toast("Invalid or expired OTP.");
+
+      const verifiedEmail = (data?.user?.email || email).toLowerCase();
+      let user = state.users.find(u => u.email.toLowerCase() === verifiedEmail);
+      if (!user) {
+        const fallbackUsername = verifiedEmail.split("@")[0].replace(/[^a-zA-Z0-9_]/g, "_");
+        user = { name: fallbackUsername, username: fallbackUsername, email: verifiedEmail, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 };
+        state.users.push(user);
+      }
+      state.sessionEmail = user.email;
+      activeTab = "dashboard";
+      saveState();
+      closeModal("usernameModal");
+      syncViews();
+      toast(`Verified. Username: ${user.username}`);
     }
 
     function submitDeposit() {
@@ -615,24 +675,69 @@
       renderAdminPanel(); renderHistory(); tickTimers(); switchTab(activeTab);
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
       e.preventDefault();
-      const name = document.getElementById("regName").value.trim(), username = document.getElementById("regUsername").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase(), password = document.getElementById("regPassword").value;
-      if (state.users.some(u => u.email.toLowerCase() === email || u.username.toLowerCase() === username.toLowerCase())) return toast("Email or username already exists.");
-      state.users.push({ name, username, email, password, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 });
-      state.sessionEmail = email; activeTab = "dashboard"; saveState(); closeModal("registerModal"); syncViews();
+      if (!ensureSupabase()) return;
+      const name = document.getElementById("regName").value.trim();
+      const username = document.getElementById("regUsername").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const pwInput = document.getElementById("regPassword");
+      const password = pwInput.value;
+      pwInput.value = "";
+
+      if (state.users.some(u => u.email.toLowerCase() === email || u.username.toLowerCase() === username.toLowerCase())) {
+        return toast("Email or username already exists.");
+      }
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { name, username } }
+      });
+      if (error) return toast("Registration failed. Check email/password.");
+
+      state.users.push({ name, username, email, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 });
+      if (data?.session) state.sessionEmail = email;
+      activeTab = "dashboard";
+      saveState();
+      closeModal("registerModal");
+      syncViews();
+      toast(data?.session ? "Account created." : "Account created. Check email to confirm OTP/verification.");
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase(), password = document.getElementById("loginPassword").value;
-      const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
-      if (!user) return toast("Invalid email or password.");
-      state.sessionEmail = user.email; activeTab = "dashboard"; saveState(); closeModal("loginModal"); syncViews();
+      if (!ensureSupabase()) return;
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pwInput = document.getElementById("loginPassword");
+      const password = pwInput.value;
+      pwInput.value = "";
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) return toast("Invalid email or password.");
+
+      const signedEmail = (data?.user?.email || email).toLowerCase();
+      let user = state.users.find(u => u.email.toLowerCase() === signedEmail);
+      if (!user) {
+        const fallbackUsername = signedEmail.split("@")[0].replace(/[^a-zA-Z0-9_]/g, "_");
+        user = { name: fallbackUsername, username: fallbackUsername, email: signedEmail, balance: 0, stake6m: 0, stake1y: 0, end6m: 0, end1y: 0, lastProfitAt: 0 };
+        state.users.push(user);
+      }
+      state.sessionEmail = user.email;
+      activeTab = "dashboard";
+      saveState();
+      closeModal("loginModal");
+      syncViews();
     }
 
-    function logout() { state.sessionEmail = null; activeTab = "dashboard"; saveState(); syncViews(); }
+    async function logout() {
+      if (supabaseClient) await supabaseClient.auth.signOut().catch(() => {});
+      state.sessionEmail = null;
+      activeTab = "dashboard";
+      saveState();
+      syncViews();
+    }
+
     function selectMenuTab(tab) { switchTab(tab); document.getElementById("navDropdown")?.classList.add("is-hidden"); }
     function switchTab(tab) {
       activeTab = tab;
